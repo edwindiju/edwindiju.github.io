@@ -33,12 +33,7 @@ export const about = {
   exploring: ["C programming", "Web design", "Engineering physics", "Electronics"],
 };
 
-export const skills = [
-  { name: "HTML & CSS", level: 75 },
-  { name: "JavaScript", level: 60 },
-  { name: "C Programming", level: 70 },
-  { name: "Technical Writing", level: 80 },
-];
+export const skills = ["HTML & CSS", "JavaScript", "C Programming", "Python", "Technical Writing"];
 
 export type ProjectIcon = "code" | "rings" | "formula" | "talk";
 

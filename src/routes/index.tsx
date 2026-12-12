@@ -97,34 +97,16 @@ function AboutCard() {
 }
 
 function SkillsCard() {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, 0.3);
-
   return (
     <Glass className="p-7 sm:p-9">
-      <div ref={ref} className="grid gap-x-12 gap-y-7 md:grid-cols-2">
-        {skills.map((skill, i) => (
-          <div key={skill.name}>
-            <div className="flex items-baseline justify-between gap-4 font-medium">
-              <span>{skill.name}</span>
-              <span className="text-sm text-muted-foreground tabular-nums">{skill.level}%</span>
-            </div>
-            <div
-              role="progressbar"
-              aria-label={skill.name}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuenow={skill.level}
-              className="mt-2.5 h-2 overflow-hidden rounded-full border border-glass-border bg-glass"
-            >
-              <div
-                className="h-full rounded-full bg-(image:--gradient-text) transition-[width] duration-[1200ms] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none"
-                style={{ width: inView ? `${skill.level}%` : "0%", transitionDelay: `${i * 90}ms` }}
-              />
-            </div>
-          </div>
+      <ul className="flex flex-wrap gap-3">
+        {skills.map((skill) => (
+          <li key={skill} className="chip gap-3 px-5 py-3 font-medium">
+            <span className="size-2 rounded-full bg-(image:--gradient-text)" aria-hidden="true" />
+            {skill}
+          </li>
         ))}
-      </div>
+      </ul>
     </Glass>
   );
 }
