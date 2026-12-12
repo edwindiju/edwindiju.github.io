@@ -140,10 +140,7 @@
   --thumb-3: linear-gradient(135deg, oklch(0.83 0.08 300), oklch(0.43 0.03 275));
   --thumb-4: linear-gradient(135deg, oklch(0.43 0.03 275), oklch(0.83 0.065 225));
   --thumb-shape: oklch(1 0 0 / 50%);
-  --smoke: oklch(0.43 0.03 275 / 38%);
-  --car-accent: oklch(0.83 0.065 225);
-  --tire: oklch(0.26 0.03 275);
-  --rim: oklch(0.9 0.02 280);
+  --smoke: oklch(0.43 0.03 275 / 42%);
   --cta-foreground: oklch(0.985 0.005 300);
   --gradient-cta: linear-gradient(135deg, oklch(0.54 0.14 305), oklch(0.43 0.03 275));
   --gradient-text: linear-gradient(90deg, var(--primary), var(--primary-deep));
@@ -196,10 +193,7 @@
   --blob-3: oklch(0.83 0.08 300);
   --blob-opacity: 0.4;
   --success: oklch(0.82 0.15 155);
-  --smoke: oklch(1 0 0 / 30%);
-  --car-accent: oklch(0.54 0.14 305);
-  --tire: oklch(0.15 0.02 275);
-  --rim: oklch(0.7 0.04 285);
+  --smoke: oklch(1 0 0 / 38%);
 }
 
 @layer base {
@@ -381,49 +375,25 @@
   }
 }
 
-/* The moving background graphic: a race car that drives across as the page scrolls, trailing smoke. */
-@keyframes car-idle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-2px);
-  }
-}
-
+/* Smoke left behind the scroll-indicator car (src/components/portfolio/race-car.tsx). */
 @keyframes smoke-puff {
   from {
     transform: translate(0, 0) scale(0.4);
-    opacity: 0.75;
+    opacity: 0.8;
   }
   to {
-    transform: translate(var(--dx, 60px), var(--dy, -40px)) scale(2.6);
+    transform: translate(var(--dx, 0px), var(--dy, -40px)) scale(2.6);
     opacity: 0;
   }
-}
-
-@utility car-idle {
-  animation: car-idle 2.8s ease-in-out infinite;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
-}
-
-@utility car-wheel {
-  transform-box: fill-box;
-  transform-origin: center;
-  rotate: var(--wheel-turn, 0deg);
 }
 
 @utility smoke-puff {
   position: absolute;
   border-radius: 50%;
   background: var(--smoke);
-  filter: blur(7px);
+  filter: blur(5px);
   pointer-events: none;
-  animation: smoke-puff 1.7s ease-out forwards;
+  animation: smoke-puff 1.5s ease-out forwards;
 }
 
 @utility field {
