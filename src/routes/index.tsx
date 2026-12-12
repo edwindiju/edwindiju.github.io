@@ -187,7 +187,7 @@ function Index() {
               <span className="size-[9px] rounded-full bg-online shadow-[0_0_0_4px_color-mix(in_oklab,var(--online)_25%,transparent)]" />
               {profile.status}
             </Glass>
-            <h1 className="frost -mx-3 mt-5 box-content w-fit max-w-[16ch] rounded-[1.75rem] px-3 py-4 text-[clamp(2.6rem,7vw,5.2rem)] leading-[1.02] font-medium tracking-[-0.02em] md:-mx-7 md:rounded-[2.25rem] md:px-7 md:py-6">
+            <h1 className="frost mt-5 w-fit max-w-[min(100%,calc(16ch+3.5rem))] rounded-[1.75rem] px-7 py-5 text-[clamp(2.1rem,7vw,5.2rem)] leading-[1.02] font-medium tracking-[-0.02em] wrap-break-word md:rounded-[2.25rem]">
               <span className="block">
                 Hi, I’m <span className="text-gradient">{profile.name}</span>.
               </span>
