@@ -5,7 +5,7 @@ export const profile = {
   initials: "ED",
   status: "Open to learning & collaborating",
   tagline: "I build things with code.",
-  lead: "A computer science engineering student at RSET",
+  lead: "A computer science engineering student at RSET.",
 };
 
 // Decorative code that drifts sideways behind the landing section: one array per row.
@@ -57,6 +57,20 @@ export const skills = ["HTML & CSS", "JavaScript", "C Programming",
   "Python",
   "MySQL",
   "Technical Writing",
+];
+
+export const projectsHeading = "My Projects";
+
+export const toolsHeading = "Tools I use";
+
+export type ToolId = "visual-studio" | "pycharm" | "photoshop" | "after-effects" | "premiere";
+
+export const tools: { id: ToolId; name: string }[] = [
+  { id: "visual-studio", name: "Visual Studio" },
+  { id: "pycharm", name: "PyCharm" },
+  { id: "photoshop", name: "Photoshop" },
+  { id: "after-effects", name: "After Effects" },
+  { id: "premiere", name: "Premiere" },
 ];
 
 export const interestsLead = "What I follow and tinker with outside the classroom.";

@@ -2,6 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CircleDot, FileCode2, Presentation, Zap, type LucideIcon } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 
+import afterEffectsLogo from "@/assets/tools/after-effects.svg.asset.json";
+import photoshopLogo from "@/assets/tools/photoshop.svg.asset.json";
+import premiereLogo from "@/assets/tools/premiere.svg.asset.json";
+import pycharmLogo from "@/assets/tools/pycharm.svg.asset.json";
+import visualStudioLogo from "@/assets/tools/visual-studio.svg.asset.json";
 import { ContactForm } from "@/components/portfolio/contact-form";
 import { CountUp, Glass, Reveal, trackGlassPointer, useInView } from "@/components/portfolio/glass";
 import { CodeLines } from "@/components/portfolio/code-lines";
@@ -14,10 +19,14 @@ import {
   interestsLead,
   profile,
   projectFilters,
+  projectsHeading,
   projects,
   projectsLead,
   skills,
+  tools,
+  toolsHeading,
   type ProjectIcon,
+  type ToolId,
 } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -46,6 +55,14 @@ const projectIcons: Record<ProjectIcon, LucideIcon> = {
   rings: CircleDot,
   formula: Zap,
   talk: Presentation,
+};
+
+const toolLogos: Record<ToolId, string> = {
+  "visual-studio": visualStudioLogo.url,
+  pycharm: pycharmLogo.url,
+  photoshop: photoshopLogo.url,
+  "after-effects": afterEffectsLogo.url,
+  premiere: premiereLogo.url,
 };
 
 // One gradient and one decorative shape per card, cycling through the palette.
@@ -190,7 +207,7 @@ function Index() {
 
         <section id="projects" className="py-[90px]">
           <Reveal className={wrap}>
-            <h2 className={h2}>Selected projects</h2>
+            <h2 className={h2}>{projectsHeading}</h2>
             <p className={cn(lead, "mt-3.5 mb-9")}>{projectsLead}</p>
             <Projects />
           </Reveal>
@@ -232,6 +249,29 @@ function Index() {
                 ))}
               </ul>
             </Glass>
+          </Reveal>
+        </section>
+
+        <section id="tools" className="py-[90px]">
+          <Reveal className={wrap}>
+            <h2 className={h2}>{toolsHeading}</h2>
+            <ul className="mt-9 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4">
+              {tools.map((tool) => (
+                <li key={tool.id}>
+                  <Glass className="flex h-full items-center gap-4 rounded-[1.4rem] px-5 py-4">
+                    <img
+                      src={toolLogos[tool.id]}
+                      alt=""
+                      width={40}
+                      height={40}
+                      loading="lazy"
+                      className="size-10 shrink-0"
+                    />
+                    <span className="min-w-0 text-[1.05rem] font-bold">{tool.name}</span>
+                  </Glass>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </section>
 
