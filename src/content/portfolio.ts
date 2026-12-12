@@ -5,7 +5,7 @@ export const profile = {
   initials: "ED",
   status: "Open to learning & collaborating",
   tagline: "I build things with code.",
-  lead: "A computer science engineering student.",
+  lead: "A computer science engineering student at RSET",
 };
 
 // Decorative code that drifts sideways behind the landing section: one array per row.
@@ -30,7 +30,7 @@ export const contact = {
 
 export const navLinks = [
   { id: "projects", label: "Projects" },
-  { id: "about", label: "About" },
+  { id: "about", label: "About me" },
   { id: "skills", label: "Skills" },
   { id: "interests", label: "Interests" },
 ] as const;
@@ -42,8 +42,9 @@ export const contactLinks = [
 ];
 
 export const about = {
+  label: "About me",
   heading: "Student. Builder. Problem solver.",
-  body: "I’m a first-year CSE student who enjoys learning how things work, from C programming fundamentals to the physics and electronics behind modern devices. I like turning what I learn into tidy notes, tools and small projects.",
+  body: "I’m a first-year CSE student who enjoys learning how things work, from C programming fundamentals to the physics engines and electronics behind modern devices. I like turning what I learn into useful tools and small projects.",
   stats: [
     { value: 1, suffix: "", label: "Year in CSE" },
     { value: 5, suffix: "", label: "Projects & sheets" },

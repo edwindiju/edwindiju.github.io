@@ -199,6 +199,9 @@ function Index() {
         <section id="about" className="py-[90px]">
           <Reveal className={cn(wrap, "grid items-start gap-7 md:grid-cols-[1.1fr_1fr]")}>
             <div>
+              <p className="mb-3 text-sm font-bold tracking-[0.12em] text-primary uppercase">
+                {about.label}
+              </p>
               <h2 className={h2}>{about.heading}</h2>
               <p className={cn(lead, "mt-3.5")}>{about.body}</p>
               <h3 className="mt-8 text-sm font-bold tracking-[0.12em] uppercase">
