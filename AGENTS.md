@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All portfolio copy and contact links live in `src/content/portfolio.ts`; components only render them. Why: content changes never touch layout.
+- Theme is the `.dark` class on `<html>`, saved in `localStorage["theme"]` and applied by the inline head script in `src/routes/__root.tsx`; theme-dependent UI is switched with `dark:` classes, never React state. Why: avoids a flash and hydration mismatches.
+- The frosted look comes from the `glass`, `chip`, `btn-glass`, `btn-cta`, `text-gradient`, `blob` and `reveal` utilities in `src/styles.css`, used through `src/components/portfolio/glass.tsx`. Why: one definition of the visual language.
