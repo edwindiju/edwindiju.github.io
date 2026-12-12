@@ -35,10 +35,12 @@ export const navLinks = [
   { id: "interests", label: "Interests" },
 ] as const;
 
-export const contactLinks = [
-  { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
-  { label: "GitHub", value: "@edwindiju", href: contact.github },
-  { label: "LinkedIn", value: "/in/edwin-diju", href: contact.linkedin },
+export type ContactId = "email" | "github" | "linkedin";
+
+export const contactLinks: { id: ContactId; label: string; href: string }[] = [
+  { id: "email", label: "Email", href: `mailto:${contact.email}` },
+  { id: "github", label: "GitHub", href: contact.github },
+  { id: "linkedin", label: "LinkedIn", href: contact.linkedin },
 ];
 
 export const about = {

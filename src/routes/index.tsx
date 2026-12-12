@@ -8,6 +8,7 @@ import premiereLogo from "@/assets/tools/premiere.svg.asset.json";
 import pycharmLogo from "@/assets/tools/pycharm.svg.asset.json";
 import visualStudioLogo from "@/assets/tools/visual-studio.svg.asset.json";
 import { ContactForm } from "@/components/portfolio/contact-form";
+import { ContactIcon } from "@/components/portfolio/contact-icon";
 import { CountUp, Glass, Reveal, trackGlassPointer, useInView } from "@/components/portfolio/glass";
 import { CodeLines } from "@/components/portfolio/code-lines";
 import { RaceCar } from "@/components/portfolio/race-car";
@@ -313,10 +314,10 @@ function Index() {
                       {...(link.href.startsWith("http")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
-                      className="grid grid-cols-[auto_minmax(0,1fr)] gap-4 rounded-2xl border border-glass-border bg-glass px-[18px] py-3.5 transition-colors hover:bg-foreground hover:text-background"
+                      className="flex items-center gap-4 rounded-2xl border border-glass-border bg-glass px-[18px] py-3.5 transition-colors hover:bg-foreground hover:text-background"
                     >
+                      <ContactIcon id={link.id} className="size-6 shrink-0" />
                       <span className="font-medium">{link.label}</span>
-                      <span className="truncate text-right">{link.value}</span>
                     </a>
                   </li>
                 ))}
