@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 
 import { ContactForm } from "@/components/portfolio/contact-form";
 import { CountUp, Glass, Reveal, trackGlassPointer, useInView } from "@/components/portfolio/glass";
+import { CodeLines } from "@/components/portfolio/code-lines";
 import { RaceCar } from "@/components/portfolio/race-car";
 import { SiteNav } from "@/components/portfolio/site-nav";
 import {
@@ -159,8 +160,9 @@ function Index() {
       <SiteNav />
 
       <main>
-        <section id="home" className={cn(wrap, "flex min-h-screen items-center pt-36 pb-16")}>
-          <Reveal>
+        <section id="home" className="relative flex min-h-screen items-center pt-36 pb-16">
+          <CodeLines />
+          <Reveal className={cn(wrap, "relative")}>
             <Glass className="chip w-fit rounded-full px-4 py-2 text-[0.88rem]">
               <span className="size-[9px] rounded-full bg-online shadow-[0_0_0_4px_color-mix(in_oklab,var(--online)_25%,transparent)]" />
               {profile.status}
@@ -171,7 +173,7 @@ function Index() {
               </span>
               <span className="block text-balance">{profile.tagline}</span>
             </h1>
-            <p className="mt-5 max-w-[46ch] text-[1.15rem] text-muted-foreground">{profile.lead}</p>
+            <p className="mt-5 max-w-[46ch] text-[1.15rem] font-medium text-foreground/85">{profile.lead}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               <a href="#projects" className="btn-glass btn-cta">
                 View my work

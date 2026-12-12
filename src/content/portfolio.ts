@@ -5,8 +5,22 @@ export const profile = {
   initials: "ED",
   status: "Open to learning & collaborating",
   tagline: "I build things with code.",
-  lead: "Computer Science engineering student at Rajagiri School of Engineering and Technology, turning curiosity into clean, useful software.",
+  lead: "A computer science engineering student.",
 };
+
+// Decorative code that drifts sideways behind the landing section: one array per row.
+export const codeRows: string[][] = [
+  ['#include <stdio.h>', 'int main(void) {', 'printf("Hello, world!\\n");', 'return 0;', '}'],
+  ['def fibonacci(n):', 'a, b = 0, 1', 'for _ in range(n):', 'a, b = b, a + b', 'return a'],
+  ['for (int i = 0; i < n; i++) {', 'sum += arr[i];', '}', 'float mean = (float)sum / n;'],
+  ['squares = [x * x for x in range(10)]', 'print(sum(squares))', 'if __name__ == "__main__":', 'main()'],
+  ['typedef struct Node {', 'int data;', 'struct Node *next;', '} Node;', 'Node *head = NULL;'],
+  ['with open("notes.txt") as f:', 'lines = f.read().splitlines()', 'words = sorted(set(lines))'],
+  ['while (low <= high) {', 'int mid = (low + high) / 2;', 'if (arr[mid] == key) return mid;', '}'],
+  ['class Student:', 'def __init__(self, name):', 'self.name = name', 'edwin = Student("Edwin")'],
+  ['void swap(int *a, int *b) {', 'int t = *a;', '*a = *b;', '*b = t;', '}'],
+  ['import math', 'radius = math.sqrt(order * wavelength * R)', 'print(f"{radius:.3f} mm")'],
+];
 
 export const contact = {
   email: "edwindiju@gmail.com",
