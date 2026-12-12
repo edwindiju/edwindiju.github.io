@@ -4,7 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 
 import { ContactForm } from "@/components/portfolio/contact-form";
 import { CountUp, Glass, Reveal, trackGlassPointer, useInView } from "@/components/portfolio/glass";
-import { Orbits } from "@/components/portfolio/orbits";
+import { RaceCar } from "@/components/portfolio/race-car";
 import { SiteNav } from "@/components/portfolio/site-nav";
 import {
   about,
@@ -155,7 +155,7 @@ function Projects() {
 function Index() {
   return (
     <>
-      <Orbits />
+      <RaceCar />
       <SiteNav />
 
       <main>
