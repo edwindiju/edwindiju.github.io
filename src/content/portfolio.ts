@@ -14,13 +14,17 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/edwin-diju-371496411/",
 };
 
-export const sections = [
-  { id: "home", label: "Home" },
+export const navLinks = [
+  { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
 ] as const;
+
+export const contactLinks = [
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}` },
+  { label: "GitHub", value: "@edwindiju", href: contact.github },
+  { label: "LinkedIn", value: "/in/edwin-diju", href: contact.linkedin },
+];
 
 export const about = {
   heading: "Student. Builder. Problem solver.",
@@ -36,34 +40,53 @@ export const about = {
 export const skills = ["HTML & CSS", "JavaScript", "C Programming", "Python", "Technical Writing"];
 
 export type ProjectIcon = "code" | "rings" | "formula" | "talk";
+export type ProjectCategory = "code" | "science" | "writing";
 
-export const projects: { icon: ProjectIcon; title: string; description: string; tags: string[] }[] =
-  [
-    {
-      icon: "code",
-      title: "C Code Book",
-      description:
-        "A collection of C programs with outputs and notes, organised in a clean lab-record format.",
-      tags: ["C", "Algorithms"],
-    },
-    {
-      icon: "rings",
-      title: "Newton’s Rings Simulation",
-      description:
-        "A simulation write-up of ring diameters and orders for the interference experiment.",
-      tags: ["Physics", "Simulation"],
-    },
-    {
-      icon: "formula",
-      title: "Engineering Formula Sheets",
-      description:
-        "Compact revision sheets covering electronics, circuits and optics for quick exam prep.",
-      tags: ["Electronics", "Study tools"],
-    },
-    {
-      icon: "talk",
-      title: "The Cheap Trap",
-      description: "A presentation and IEEE-style report built for English for Engineers.",
-      tags: ["Writing", "Presenting"],
-    },
-  ];
+export const projectFilters: { id: "all" | ProjectCategory; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "code", label: "Code" },
+  { id: "science", label: "Science" },
+  { id: "writing", label: "Writing" },
+];
+
+export const projectsLead = "A mix of code, science and writing. Filter by type to explore.";
+
+export const projects: {
+  icon: ProjectIcon;
+  category: ProjectCategory;
+  title: string;
+  description: string;
+  tags: string[];
+}[] = [
+  {
+    icon: "code",
+    category: "code",
+    title: "C Code Book",
+    description:
+      "A collection of C programs with outputs and notes, organised in a clean lab-record format.",
+    tags: ["C", "Algorithms"],
+  },
+  {
+    icon: "rings",
+    category: "science",
+    title: "Newton’s Rings Simulation",
+    description:
+      "A simulation write-up of ring diameters and orders for the interference experiment.",
+    tags: ["Physics", "Simulation"],
+  },
+  {
+    icon: "formula",
+    category: "science",
+    title: "Engineering Formula Sheets",
+    description:
+      "Compact revision sheets covering electronics, circuits and optics for quick exam prep.",
+    tags: ["Electronics", "Study tools"],
+  },
+  {
+    icon: "talk",
+    category: "writing",
+    title: "The Cheap Trap",
+    description: "A presentation and IEEE-style report built for English for Engineers.",
+    tags: ["Writing", "Presenting"],
+  },
+];

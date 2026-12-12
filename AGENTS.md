@@ -34,3 +34,5 @@ use the editor.
 - All portfolio copy and contact links live in `src/content/portfolio.ts`; components only render them. Why: content changes never touch layout.
 - Theme is the `.dark` class on `<html>`, saved in `localStorage["theme"]` and applied by the inline head script in `src/routes/__root.tsx`; theme-dependent UI is switched with `dark:` classes, never React state. Why: avoids a flash and hydration mismatches.
 - The frosted look comes from the `glass`, `chip`, `btn-glass`, `btn-cta`, `text-gradient`, `blob` and `reveal` utilities in `src/styles.css`, used through `src/components/portfolio/glass.tsx`. Why: one definition of the visual language.
+- The background animation is `src/components/portfolio/orbits.tsx`, styled by the `orbit-*` utilities in `src/styles.css`; all motion stops under `prefers-reduced-motion`. Why: one moving graphic, kept out of page code.
+- Contact form: rules in `src/lib/contact.ts`, submit in `src/lib/contact.functions.ts`, which stores the row in `contact_submissions` with the admin client and then calls `notifyOwner`; the table has no visitor access. Why: every message must be kept even when the email is not sent.

@@ -77,11 +77,12 @@
   --color-glass-shine: var(--glass-shine);
   --color-online: var(--online);
   --color-cta-foreground: var(--cta-foreground);
+  --color-sky: var(--sky);
+  --color-success: var(--success);
 }
 
 @theme {
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* Liquid glass, lavender palette. Light values in :root, dark values in .dark. */
@@ -130,8 +131,15 @@
   --blob-1: oklch(0.83 0.065 225);
   --blob-2: oklch(0.83 0.08 300);
   --blob-3: oklch(0.54 0.14 305);
-  --blob-opacity: 0.75;
+  --blob-opacity: 0.6;
   --online: oklch(0.76 0.19 150);
+  --success: oklch(0.5 0.14 155);
+  --sky: oklch(0.83 0.065 225);
+  --thumb-1: linear-gradient(135deg, oklch(0.54 0.14 305), oklch(0.43 0.03 275));
+  --thumb-2: linear-gradient(135deg, oklch(0.83 0.065 225), oklch(0.54 0.14 305));
+  --thumb-3: linear-gradient(135deg, oklch(0.83 0.08 300), oklch(0.43 0.03 275));
+  --thumb-4: linear-gradient(135deg, oklch(0.43 0.03 275), oklch(0.83 0.065 225));
+  --thumb-shape: oklch(1 0 0 / 50%);
   --cta-foreground: oklch(0.985 0.005 300);
   --gradient-cta: linear-gradient(135deg, oklch(0.54 0.14 305), oklch(0.43 0.03 275));
   --gradient-text: linear-gradient(90deg, var(--primary), var(--primary-deep));
@@ -183,6 +191,7 @@
   --blob-2: oklch(0.83 0.065 225);
   --blob-3: oklch(0.83 0.08 300);
   --blob-opacity: 0.4;
+  --success: oklch(0.82 0.15 155);
 }
 
 @layer base {
@@ -361,5 +370,85 @@
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* The moving background graphic: concentric bands that spin at different speeds around a soft core. */
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes core-pulse {
+  0%,
+  100% {
+    transform: scale(0.9);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+@utility orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  animation: orbit-spin var(--orbit-speed, 30s) linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility orbit-band {
+  background: conic-gradient(from 0deg, var(--primary), var(--sky), transparent 62%, var(--primary));
+  mask: radial-gradient(
+    closest-side,
+    transparent calc(100% - var(--orbit-band, 10px)),
+    #000 calc(100% - var(--orbit-band, 10px) + 1px)
+  );
+}
+
+@utility orbit-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: var(--gradient-cta);
+  box-shadow: 0 0 18px color-mix(in oklab, var(--primary) 70%, transparent);
+}
+
+@utility orbit-core {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary), var(--sky) 55%, transparent 72%);
+  filter: blur(18px);
+  animation: core-pulse 7s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+@utility field {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background: var(--glass);
+  color: var(--foreground);
+
+  &::placeholder {
+    color: color-mix(in oklab, var(--muted-foreground) 70%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 0;
+    border-color: transparent;
   }
 }
