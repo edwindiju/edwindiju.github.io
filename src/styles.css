@@ -82,7 +82,7 @@
 }
 
 @theme {
-  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 /* Liquid glass, lavender palette. Light values in :root, dark values in .dark. */

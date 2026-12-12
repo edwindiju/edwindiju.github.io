@@ -1,4 +1,4 @@
-import { Menu, Moon, Sun, X } from "lucide-react";
+import { Moon, Star, Sun, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { navLinks, profile } from "@/content/portfolio";
@@ -92,7 +92,7 @@ export function SiteNav() {
               {open ? (
                 <X className="size-4" aria-hidden="true" />
               ) : (
-                <Menu className="size-4" aria-hidden="true" />
+                <Star className="size-4" aria-hidden="true" />
               )}
             </button>
           </div>
