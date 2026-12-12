@@ -25,18 +25,21 @@ export function RaceCar() {
     let facingUp = false;
 
     const puff = (carTop: number, speed: number) => {
-      if (layer.childElementCount > 50) return;
-      const size = 10 + Math.random() * 14 + Math.min(speed, 80) * 0.2;
-      const rearY = facingUp ? carTop + car.offsetHeight : carTop;
+      if (layer.childElementCount > 12) return;
+      const w = car.offsetWidth;
+      const size = w * (0.22 + Math.random() * 0.16) + Math.min(speed, 80) * 0.04;
+      // Start just inside the rear wing so the smoke looks attached to the car.
+      const rearY = facingUp ? carTop + car.offsetHeight - w * 0.1 : carTop + w * 0.1;
       const el = document.createElement("span");
       el.className = "smoke-puff";
       el.style.width = el.style.height = `${size}px`;
-      el.style.left = `${track.offsetLeft + car.offsetWidth / 2 - size / 2 + (Math.random() - 0.5) * car.offsetWidth * 0.5}px`;
+      el.style.left = `${track.offsetLeft + w / 2 - size / 2 + (Math.random() - 0.5) * w * 0.2}px`;
       el.style.top = `${track.offsetTop + rearY - size / 2}px`;
-      el.style.setProperty("--dx", `${(Math.random() - 0.5) * 36}px`);
-      el.style.setProperty("--dy", `${(facingUp ? 1 : -1) * (25 + Math.random() * 55)}px`);
+      el.style.setProperty("--dx", `${(Math.random() - 0.5) * w * 0.25}px`);
+      el.style.setProperty("--dy", `${(facingUp ? 1 : -1) * w * (0.3 + Math.random() * 0.4)}px`);
       el.addEventListener("animationend", () => el.remove(), { once: true });
-      layer.append(el);
+      // Before the track, so the car is drawn on top of its smoke.
+      layer.prepend(el);
     };
 
     const apply = () => {
@@ -50,7 +53,7 @@ export function RaceCar() {
       car.style.translate = `0 ${carTop}px`;
       car.style.rotate = facingUp ? "180deg" : "0deg";
       const now = performance.now();
-      if (!still && Math.abs(delta) > 0.5 && now - lastPuff > 40) {
+      if (!still && Math.abs(delta) > 0.5 && now - lastPuff > 110) {
         lastPuff = now;
         puff(carTop, Math.abs(delta));
       }
