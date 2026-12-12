@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-import carAsset from "@/assets/f1-car-top.png.asset.json";
+import carAsset from "@/assets/f1-car-top-lavender.png.asset.json";
 
 /**
  * Soft background colour, plus a top-view race car that runs down a track on the right edge
@@ -85,7 +85,7 @@ export function RaceCar() {
       >
         <div
           ref={trackRef}
-          className="absolute top-[88px] right-0.5 bottom-3 w-[22px] md:right-5 md:w-10"
+          className="absolute top-[88px] right-0.5 bottom-3 w-7 md:right-4 md:w-14"
         >
           <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 rounded-full bg-foreground/15" />
           <img
