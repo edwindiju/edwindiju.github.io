@@ -10,6 +10,8 @@ import { SiteNav } from "@/components/portfolio/site-nav";
 import {
   about,
   contactLinks,
+  interests,
+  interestsLead,
   profile,
   projectFilters,
   projects,
@@ -167,7 +169,7 @@ function Index() {
               <span className="size-[9px] rounded-full bg-online shadow-[0_0_0_4px_color-mix(in_oklab,var(--online)_25%,transparent)]" />
               {profile.status}
             </Glass>
-            <h1 className="mt-6 max-w-[16ch] text-[clamp(2.6rem,7vw,5.2rem)] leading-[1.02] font-medium tracking-[-0.02em]">
+            <h1 className="frost -mx-3 mt-5 box-content w-fit max-w-[16ch] rounded-[1.75rem] px-3 py-4 text-[clamp(2.6rem,7vw,5.2rem)] leading-[1.02] font-medium tracking-[-0.02em] md:-mx-7 md:rounded-[2.25rem] md:px-7 md:py-6">
               <span className="block">
                 Hi, I’m <span className="text-gradient">{profile.name}</span>.
               </span>
@@ -227,6 +229,29 @@ function Index() {
                 ))}
               </ul>
             </Glass>
+          </Reveal>
+        </section>
+
+        <section id="interests" className="py-[90px]">
+          <Reveal className={wrap}>
+            <h2 className={h2}>Interests</h2>
+            <p className={cn(lead, "mt-3.5 mb-9")}>{interestsLead}</p>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
+              {interests.map((interest) => (
+                <li key={interest.title}>
+                  <Glass className="h-full rounded-[1.4rem] px-6 py-5">
+                    <h3 className="text-[1.1rem] leading-snug font-bold">{interest.title}</h3>
+                    <ul className="mt-3 flex flex-wrap gap-2">
+                      {interest.tags.map((tag) => (
+                        <li key={tag}>
+                          <Tag>{tag}</Tag>
+                        </li>
+                      ))}
+                    </ul>
+                  </Glass>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </section>
 

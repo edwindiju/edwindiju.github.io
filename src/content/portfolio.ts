@@ -32,6 +32,7 @@ export const navLinks = [
   { id: "projects", label: "Projects" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "interests", label: "Interests" },
 ] as const;
 
 export const contactLinks = [
@@ -51,7 +52,22 @@ export const about = {
   exploring: ["C programming", "Web design", "Engineering physics", "Electronics"],
 };
 
-export const skills = ["HTML & CSS", "JavaScript", "C Programming", "Python", "Technical Writing"];
+export const skills = ["HTML & CSS", "JavaScript", "C Programming",
+  "Python",
+  "MySQL",
+  "Technical Writing",
+];
+
+export const interestsLead = "What I follow and tinker with outside the classroom.";
+
+export const interests: { title: string; tags: string[] }[] = [
+  { title: "F1", tags: ["Motorsport", "Racing"] },
+  { title: "MotoGP", tags: ["Motorsport", "Two wheels"] },
+  { title: "Dakar", tags: ["Rally", "Endurance"] },
+  { title: "Game Projects", tags: ["Game dev", "Coding"] },
+  { title: "Database Management Systems", tags: ["Data", "SQL"] },
+  { title: "Cybersecurity", tags: ["Security", "Networks"] },
+];
 
 export type ProjectIcon = "code" | "rings" | "formula" | "talk";
 export type ProjectCategory = "code" | "science" | "writing";
@@ -89,12 +105,12 @@ export const projects: {
     tags: ["Physics", "Simulation"],
   },
   {
-    icon: "formula",
-    category: "science",
-    title: "Engineering Formula Sheets",
+    icon: "code",
+    category: "code",
+    title: "MATLAB Programs",
     description:
-      "Compact revision sheets covering electronics, circuits and optics for quick exam prep.",
-    tags: ["Electronics", "Study tools"],
+      "A set of MATLAB programs for numerical computing, matrices and plotting, written for coursework.",
+    tags: ["MATLAB", "Numerical computing"],
   },
   {
     icon: "talk",

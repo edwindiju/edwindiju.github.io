@@ -375,6 +375,14 @@
   }
 }
 
+/* A light frosted panel behind text that sits over a busy background. */
+@utility frost {
+  background: color-mix(in oklab, var(--background) 38%, transparent);
+  backdrop-filter: blur(9px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 34px var(--glass-shadow);
+}
+
 /* Code drifting sideways behind the landing section (src/components/portfolio/code-lines.tsx). */
 @keyframes code-drift {
   to {
